@@ -11,6 +11,23 @@
     if (totalCount) totalCount.textContent = `${allBooks.length} books`;
     if (!books.length) { const h = empty.querySelector('h2'); const p = empty.querySelector('p'); if (h) h.textContent = 'Your shelf is empty'; if (p) p.textContent = 'You have no borrowed books yet. Browse the catalogue to borrow a book.'; }
   }
-  grid.addEventListener('click', event => { const button = event.target.closest('[data-return]'); if (!button) return; const book = Storage.getById('books', button.dataset.return); if (!book || String(book.borrowedBy) !== String(user.id)) { alert('Only the borrower can return this book.'); return; } Storage.update('books', book.id, { status: 'Available', borrowedBy: null, borrowDate: null }); document.getElementById('returned-notice').hidden = false; render(); });
+  grid.addEventListener('click', event => {
+    const button = event.target.closest('[data-return]');
+    if (!button) return;
+    const session = Auth.getSession();
+    if (!session || session.role !== 'user' || String(session.id) !== String(user.id)) {
+      alert('Your session has changed. Please reload the page.');
+      return;
+    }
+    const book = Storage.getById('books', button.dataset.return);
+    if (!book || book.status !== 'Borrowed' || String(book.borrowedBy) !== String(user.id)) {
+      alert('Only the borrower can return this book.');
+      render();
+      return;
+    }
+    Storage.update('books', book.id, { status: 'Available', borrowedBy: null, borrowDate: null });
+    document.getElementById('returned-notice').hidden = false;
+    render();
+  });
   render();
 })();
