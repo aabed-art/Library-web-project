@@ -1,0 +1,9 @@
+(function () {
+  const user = Auth.getSession();
+  const featured = document.querySelector('.features-section .book-grid');
+  if (featured) { featured.replaceChildren(); const books = Storage.getAll('books').slice(0, 3); books.forEach(book => featured.append(makeBookCard(book, { borrowAction: true }))); if (!books.length) showMessage(featured, 'The catalogue is empty. Sign in as an administrator to add the first book.'); }
+  const showcase = document.querySelector('.hero-book-showcase');
+  if (showcase) { showcase.replaceChildren(); const books = Storage.getAll('books').slice(0, 3); books.forEach(book => { const mini = document.createElement('div'); mini.className = `hero-book-mini ${book.coverTheme || 'cover-orange'}`; const kicker = document.createElement('span'); kicker.className = 'cover-kicker'; kicker.textContent = book.kicker || book.category; const title = document.createElement('div'); title.className = 'mini-title'; title.textContent = book.title.toUpperCase(); const author = document.createElement('div'); author.className = 'mini-author'; author.textContent = book.author.toUpperCase(); mini.append(kicker, title, author); showcase.append(mini); }); if (!books.length) { const msg = document.createElement('p'); msg.textContent = 'No books added yet'; showcase.append(msg); } }
+  const viewAll = document.querySelector('.features-section .shelf-heading .btn'); if (viewAll) viewAll.textContent = `View All Books (${Storage.getAll('books').length}) ➔`;
+  document.querySelectorAll('a[href="admin-dashboard.html"], a[href="add-edit-book.html"], a[href="my-books.html"], a[href="catalogue.html"]').forEach(a => { if (!user) a.hidden = true; else if (user.role === 'admin' && (a.href.includes('my-books.html') || a.href.includes('catalogue.html'))) a.hidden = true; else if (user.role === 'user' && (a.href.includes('admin-dashboard.html') || a.href.includes('add-edit-book.html'))) a.hidden = true; });
+})();

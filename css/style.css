@@ -856,6 +856,27 @@ textarea {
   resize: vertical;
 }
 
+/* Native HTML5 validation feedback */
+input:required:valid,
+select:required:valid,
+textarea:required:valid {
+  border-color: #7fb68a;
+}
+
+input:required:invalid,
+select:required:invalid,
+textarea:required:invalid {
+  border-color: #c94b4b;
+  background: #fff7f7;
+}
+
+input:required:invalid:focus,
+select:required:invalid:focus,
+textarea:required:invalid:focus {
+  border-color: #c94b4b;
+  box-shadow: 0 0 0 3px rgba(201, 75, 75, 0.12);
+}
+
 /* ==========================================================================
    Book Grid & Book Cards
    ========================================================================== */
@@ -1860,3 +1881,6 @@ td {
     display: none;
   }
 }
+
+/* Phase 2 storage-driven empty state */
+.storage-empty-state { grid-column: 1 / -1; padding: 24px; text-align: center; color: var(--muted, #728385); background: var(--page, #f7f8f5); border: 1px dashed var(--border, #d8dfda); border-radius: 12px; }

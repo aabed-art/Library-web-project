@@ -25,3 +25,6 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Phase 2 storage-driven empty state */
+.storage-empty-state { grid-column: 1 / -1; padding: 24px; text-align: center; color: var(--muted, #728385); background: var(--page, #f7f8f5); border: 1px dashed var(--border, #d8dfda); border-radius: 12px; }
