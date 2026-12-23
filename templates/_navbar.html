@@ -1,0 +1,34 @@
+<header class="site-header">
+  <div class="header-container">
+    <a class="public-brand" href="{% url 'home' %}" aria-label="The Reading Room home">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span class="brand-text">The Reading<br><strong>Room</strong></span>
+    </a>
+    {% with page=request.resolver_match.url_name %}
+      <nav class="public-nav" aria-label="Main navigation">
+        <a href="{% url 'home' %}" {% if page == 'home' %}aria-current="page"{% endif %}>Home</a>
+        {% if user.is_authenticated %}
+          {% if user.role == 'user' %}
+            <a href="{% url 'catalogue' %}" {% if page == 'catalogue' %}aria-current="page"{% endif %}>Catalogue</a>
+            <a href="{% url 'my_books' %}" {% if page == 'my_books' %}aria-current="page"{% endif %}>My Borrowed Books</a>
+          {% elif user.role == 'admin' %}
+            <a href="{% url 'admin_dashboard' %}" {% if page == 'admin_dashboard' %}aria-current="page"{% endif %}>Admin Dashboard</a>
+            <a href="{% url 'add_book' %}" {% if page == 'add_book' %}aria-current="page"{% endif %}>Add Book</a>
+          {% endif %}
+        {% endif %}
+      </nav>
+    {% endwith %}
+    <div class="public-nav-actions">
+      {% if user.is_authenticated %}
+        <span class="account-name">{{ user.username }}</span>
+        <form action="{% url 'logout' %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline-white btn-sm">Log Out</button>
+        </form>
+      {% else %}
+        <a class="btn btn-outline-white btn-sm" href="{% url 'login' %}">Log In</a>
+        <a class="btn btn-primary btn-sm" href="{% url 'signup' %}">Sign Up</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
