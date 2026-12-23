@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}My Borrowed Books{% endblock %}
+
+{% block content %}
+  <div class="library-container shelf">
+    <div class="welcome-row">
+      <div>
+        <h1>My Borrowed Books</h1>
+        {% if books %}
+          <p class="subtitle">{{ books|length }} book{{ books|length|pluralize }} on loan</p>
+        {% endif %}
+      </div>
+      {% if books %}
+        <a class="btn btn-secondary" href="{% url 'catalogue' %}">Browse catalogue</a>
+      {% endif %}
+    </div>
+
+    {% if books %}
+      <div class="book-grid">
+        {% for book in books %}
+          <article class="book-card">
+            <div class="book-visual {% cycle 'cover-teal' 'cover-copper' 'cover-navy' %}" aria-hidden="true">
+              <span class="cover-kicker">The Reading Room</span>
+              <span class="cover-title">{{ book.title }}</span>
+              <span class="cover-author">{{ book.author }}</span>
+              <span class="cover-orbit"></span>
+            </div>
+            <div class="book-info">
+              <div class="book-topline">
+                <span class="category">{{ book.category }}</span>
+                <span class="status status-borrowed">{{ book.status }}</span>
+              </div>
+              <h2>{{ book.title }}</h2>
+              <p class="author">By {{ book.author }}</p>
+              <p class="loan-date">
+                Borrowed on
+                <time datetime="{{ book.borrow_date|date:'Y-m-d' }}">{{ book.borrow_date|date:"j M Y" }}</time>
+              </p>
+              <div class="card-actions">
+                <a class="btn btn-secondary" href="{% url 'book_detail' book.pk %}">Details</a>
+                {% include "library/_loan_actions.html" with from_shelf=True %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <section class="empty-state">
+        <h2>Your shelf is empty</h2>
+        <a class="btn btn-teal" href="{% url 'catalogue' %}">Browse catalogue</a>
+      </section>
+    {% endif %}
+  </div>
+{% endblock %}

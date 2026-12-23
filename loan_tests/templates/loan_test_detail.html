@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ book.title }}</h1>
+  {% include "library/_loan_actions.html" %}
+{% endblock %}

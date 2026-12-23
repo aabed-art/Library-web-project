@@ -1,0 +1,18 @@
+{% if user.is_authenticated and user.role == 'user' %}
+  {% if book.status == 'Available' %}
+    <form action="{% url 'borrow_book' book.pk %}" method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-teal">Borrow Book</button>
+    </form>
+  {% elif book.status == 'Borrowed' and book.borrowed_by_id == user.pk %}
+    <form action="{% url 'return_book' book.pk %}" method="post">
+      {% csrf_token %}
+      {% if from_shelf %}
+        <input type="hidden" name="source" value="my_books">
+      {% endif %}
+      <button type="submit" class="btn btn-teal" aria-label="Return Book {{ book.title }}">Return Book</button>
+    </form>
+  {% else %}
+    <p>Another reader has this copy.</p>
+  {% endif %}
+{% endif %}

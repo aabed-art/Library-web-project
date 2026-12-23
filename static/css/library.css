@@ -1,0 +1,63 @@
+.skip-link {
+  position: absolute;
+  top: -5rem;
+  z-index: 101;
+  padding: 12px 20px;
+  background: var(--white);
+}
+.skip-link:focus { top: 0; }
+:focus-visible { outline: 3px solid var(--burnt-orange); outline-offset: 3px; }
+.public-nav a[aria-current] { color: var(--white); background: var(--blue-lagoon); }
+.public-nav-actions .btn-primary { color: var(--black-pearl); }
+.public-nav-actions .btn-primary:hover { background: var(--soft-orange); }
+.account-name { font-size: 13px; overflow-wrap: anywhere; }
+.library-container { width: min(1152px, 92%); margin: 0 auto; }
+.alert-notice.error, .alert-notice.warning {
+  color: var(--copper);
+  background: var(--soft-red);
+  border-color: #efc8c5;
+}
+.errorlist { color: var(--copper); font-weight: 600; }
+
+.shelf { padding-block: 12px 42px; overflow-wrap: anywhere; }
+.shelf .book-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.shelf .subtitle, .shelf .author {
+  color: #506567;
+  font-size: 14px;
+}
+.shelf .book-info { padding: 16px 20px 20px; }
+.shelf .book-visual { height: 200px; padding: 22px; }
+.shelf .cover-kicker, .shelf .cover-author { font-size: 10px; }
+.shelf .cover-title {
+  max-width: 20ch;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.shelf .cover-author { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shelf h2 { margin: 12px 0 4px; font-size: 19px; }
+.shelf .empty-state h2 { margin: 0 0 18px; }
+.shelf .loan-date { font-size: 13px; margin: 18px 0 4px; }
+.shelf .card-actions { flex-wrap: wrap; }
+.shelf .card-actions > * { flex: auto; }
+.shelf .card-actions button { width: 100%; }
+
+@media (max-width: 960px) {
+  .site-header .header-container { flex-wrap: wrap; gap: 10px; padding: 12px 4%; }
+  .site-header .public-nav {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    order: 3;
+    gap: 4px;
+  }
+  .site-header .public-nav a { padding: 8px; }
+  .account-name { max-width: 24vw; }
+}
+@media (max-width: 480px) {
+  .site-header { position: static; }
+  .public-nav-actions { gap: 6px; }
+  .public-nav-actions .btn { padding-inline: 8px; }
+  .account-name { max-width: 20vw; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+}
